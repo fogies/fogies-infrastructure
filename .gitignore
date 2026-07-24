@@ -1,0 +1,24 @@
+# Compiled Python.
+__pycache__/
+*.pyc
+
+# Virtual environments.
+/.venv
+
+# Build artifacts.
+/dist
+
+# Staging directory.
+/.staging
+
+# Secrets directory.
+/secrets
+
+# Terraform.
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars.json
+*.s3.tfbackend
+crash.log
+crash.*.log
