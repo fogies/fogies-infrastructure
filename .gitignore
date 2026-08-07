@@ -19,6 +19,6 @@ __pycache__/
 *.tfstate
 *.tfstate.*
 *.tfvars.json
-*.s3.tfbackend
+*.tfbackend
 crash.log
 crash.*.log
