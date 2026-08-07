@@ -1,0 +1,43 @@
+[project]
+name = "fogies-aws-infrastructure"
+version = "0.0.0"
+description = "AWS infrastructure for Fogies."
+authors = [
+    {name = "James Fogarty",email = "jayfo@users.noreply.github.com"}
+]
+readme = "README.md"
+requires-python = ">=3.14,<4.0"
+
+[tool.poetry]
+packages = [
+    {include = "fogies_aws_infrastructure", from = "src"},
+]
+
+[tool.poetry.dependencies]
+# ^ allows all minor and patch releases.
+#   Example: ^1.2.3 will match 1.x.x versions >=1.2.3 and <2.0.0.
+# ~ allows only patch releases.
+#   Example: ~1.2.3 will match versions >=1.2.3 and <1.3.0.
+fogies = {path = "../pyfogies", develop = true}
+# fogies = "^0.1.0"
+pydantic = "^2.12.5"
+
+[tool.poetry.group.dev.dependencies]
+# ^ allows all minor and patch releases.
+#   Example: ^1.2.3 will match 1.x.x versions >=1.2.3 and <2.0.0.
+# ~ allows only patch releases.
+#   Example: ~1.2.3 will match versions >=1.2.3 and <1.3.0.
+basedpyright = "^1.36.1"
+black = "~25.12.0" # Black does not semver.
+invoke = "^2.2.1"
+isort = "^7.0.0"
+
+[tool.basedpyright]
+typeCheckingMode = "recommended"
+pythonVersion = "3.14"
+include = ["src", "tasks"]
+allowedUntypedLibraries = ["invoke"]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
