@@ -1,5 +1,4 @@
-"""Configuration of the Terraform backend bootstrapped by terraform-backend/.
-"""
+"""Configuration of the Terraform backend bootstrapped by terraform-backend/."""
 
 from fogies.terraform.backend import BackendConfig, BackendOutput
 from pydantic import BaseModel
