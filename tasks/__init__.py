@@ -17,7 +17,7 @@ from fogies_aws_infrastructure.backend import (
     TERRAFORM_BACKEND_REGION,
     BackendRootOutput,
 )
-from fogies_aws_infrastructure.config import AwsInfrastructureConfig
+from fogies_aws_infrastructure.config import FogiesAwsInfrastructureConfig
 from fogies_aws_infrastructure.infrastructure import INFRASTRUCTURE_VARS
 from tasks.paths import (
     PATH_SECRETS_AWS,
@@ -30,7 +30,7 @@ from tasks.paths import (
 )
 
 # Load once; every task below shares it.
-_infrastructure_config = AwsInfrastructureConfig.load(PATH_SECRETS_INFRASTRUCTURE)
+_infrastructure_config = FogiesAwsInfrastructureConfig.load(PATH_SECRETS_INFRASTRUCTURE)
 
 # Resolved once: task factories don't see staging paths at all, only the
 # fully-built tfbackend/tfvars context managers below, so every path they
