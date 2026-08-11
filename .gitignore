@@ -8,17 +8,18 @@ __pycache__/
 # Build artifacts.
 /dist
 
-# Staging directory.
+# Local staging space
+# (e.g., downloaded binaries, generated files).
 /.staging
 
-# Secrets directory.
+# Local credentials and secrets.
 /secrets
 
-# Terraform.
+# Terraform state, cache, and crash logs.
 **/.terraform/
+*.tfbackend
 *.tfstate
 *.tfstate.*
 *.tfvars.json
-*.tfbackend
 crash.log
 crash.*.log
