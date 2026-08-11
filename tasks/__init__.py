@@ -61,8 +61,12 @@ namespace.add_task(fogies.tasks.lint.get_task_lint())
 _collection_backend = Collection("backend")
 _collection_backend.add_task(
     fogies.tasks.terraform_backend.get_task_backend_apply(
-        module_path=PATH_TERRAFORM_BACKEND.resolve(),
         binary_cache_path=PATH_STAGING_BINARY_CACHE,
+        module_path=PATH_TERRAFORM_BACKEND.resolve(),
+        aws_environ=aws_environ(
+            profiles_path=PATH_SECRETS_AWS,
+            profile=_infrastructure_config.aws.profile,
+        ),
         backend_status_path=PATH_TERRAFORM_BACKEND_STATUS,
         tfvars=terraform_tfvars(
             path=_path_staging / "backend.tfvars.json",
@@ -71,10 +75,6 @@ _collection_backend.add_task(
                 region=TERRAFORM_BACKEND_REGION,
                 states=[config.state for config in BACKEND_CONFIGS],
             ),
-        ),
-        aws_environ=aws_environ(
-            profiles_path=PATH_SECRETS_AWS,
-            profile=_infrastructure_config.aws.profile,
         ),
         output_model=BackendRootOutput,
         output_model_get_backend=lambda output: output.backend,
@@ -82,8 +82,12 @@ _collection_backend.add_task(
 )
 _collection_backend.add_task(
     fogies.tasks.terraform_backend.get_task_backend_destroy(
-        module_path=PATH_TERRAFORM_BACKEND.resolve(),
         binary_cache_path=PATH_STAGING_BINARY_CACHE,
+        module_path=PATH_TERRAFORM_BACKEND.resolve(),
+        aws_environ=aws_environ(
+            profiles_path=PATH_SECRETS_AWS,
+            profile=_infrastructure_config.aws.profile,
+        ),
         backend_status_path=PATH_TERRAFORM_BACKEND_STATUS,
         tfvars=terraform_tfvars(
             path=_path_staging / "backend.tfvars.json",
@@ -92,10 +96,6 @@ _collection_backend.add_task(
                 region=TERRAFORM_BACKEND_REGION,
                 states=[config.state for config in BACKEND_CONFIGS],
             ),
-        ),
-        aws_environ=aws_environ(
-            profiles_path=PATH_SECRETS_AWS,
-            profile=_infrastructure_config.aws.profile,
         ),
         output_model=BackendRootOutput,
         output_model_get_backend=lambda output: output.backend,
@@ -107,8 +107,8 @@ namespace.add_collection(_collection_backend)
 _collection_infrastructure = Collection("infrastructure")
 _collection_infrastructure.add_task(
     fogies.tasks.terraform.get_task_apply(
-        module_path=PATH_TERRAFORM.resolve(),
         binary_cache_path=PATH_STAGING_BINARY_CACHE,
+        module_path=PATH_TERRAFORM.resolve(),
         aws_environ=aws_environ(
             profiles_path=PATH_SECRETS_AWS,
             profile=_infrastructure_config.aws.profile,
@@ -127,8 +127,8 @@ _collection_infrastructure.add_task(
 )
 _collection_infrastructure.add_task(
     fogies.tasks.terraform.get_task_destroy(
-        module_path=PATH_TERRAFORM.resolve(),
         binary_cache_path=PATH_STAGING_BINARY_CACHE,
+        module_path=PATH_TERRAFORM.resolve(),
         aws_environ=aws_environ(
             profiles_path=PATH_SECRETS_AWS,
             profile=_infrastructure_config.aws.profile,
