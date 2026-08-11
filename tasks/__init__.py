@@ -30,7 +30,9 @@ from tasks.paths import (
 )
 
 # Load once; every task below shares it.
-_infrastructure_config = FogiesAwsInfrastructureConfig.load(PATH_SECRETS_INFRASTRUCTURE)
+_infrastructure_config = FogiesAwsInfrastructureConfig.load(
+    path=PATH_SECRETS_INFRASTRUCTURE
+)
 
 # Resolved once: task factories don't see staging paths at all, only the
 # fully-built tfbackend/tfvars context managers below, so every path they

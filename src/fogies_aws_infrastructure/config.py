@@ -14,11 +14,10 @@ class FogiesAwsInfrastructureConfig(BaseModel):
     aws: _AwsConfig
 
     @staticmethod
-    def load(path: Path) -> "FogiesAwsInfrastructureConfig":
+    def load(*, path: Path) -> "FogiesAwsInfrastructureConfig":
         """Load and validate configuration from a TOML file.
 
-        Raises FileNotFoundError if the file does not exist, with a message
-        pointing to the template.
+        Raises FileNotFoundError if the file does not exist.
         """
         if not path.exists():
             raise FileNotFoundError(
