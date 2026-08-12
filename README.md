@@ -1,1 +1,1 @@
-# fogies-aws-infrastructure
+# fogies-infrastructure
